@@ -50,9 +50,16 @@ const renderContent = (
 }
 
 const sectionTitles = () =>
-  ['Note', 'Summary', 'Security', 'Batch', 'Swap order', 'Contract call', 'Transaction data'].filter((title) =>
-    screen.queryByRole('button', { name: new RegExp(`^${title}`) }),
-  )
+  [
+    'Note',
+    'Summary',
+    'Security',
+    'Batch',
+    'Swap order',
+    'Contract call',
+    'Policy configurations',
+    'Transaction data',
+  ].filter((title) => screen.queryByRole('button', { name: new RegExp(`^${title}`) }))
 
 describe('QueueTxDrawerContent', () => {
   it('shows only the sections a plain transfer has', () => {
@@ -140,6 +147,16 @@ describe('QueueTxDrawerContent', () => {
     renderContent({ ...baseModel, typeSection: TYPE_SECTIONS[kind] })
 
     expect(sectionTitles()).toEqual(['Summary', 'Security', title, 'Transaction data'])
+  })
+
+  it('shows the policy configurations, open, in place of the type section when the app passes them', () => {
+    renderContent(
+      { ...baseModel, typeSection: TYPE_SECTIONS[TypeSectionKind.CONTRACT_CALL] },
+      { slots: { ...storySlots, policyConfigurations: <p>Rule 1 of 1</p> } },
+    )
+
+    expect(sectionTitles()).toEqual(['Summary', 'Security', 'Policy configurations', 'Transaction data'])
+    expect(screen.getByText('Rule 1 of 1')).toBeVisible()
   })
 
   it('starts with Note and Summary open and every other section closed', () => {

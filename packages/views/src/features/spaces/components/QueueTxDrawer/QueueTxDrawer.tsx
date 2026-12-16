@@ -23,11 +23,14 @@ import TransactionDataSection, {
   type RenderHexData,
 } from './components/TransactionDataSection/TransactionDataSection'
 import { TypeSection } from './variants'
+import PolicyConfigurationsSection from './variants/PolicyConfigurationsSection/PolicyConfigurationsSection'
 
 type QueueTxDrawerSlots = {
   security: QueueTxSecurity
   /** The transaction type's icon, e.g. an arrow for a send. Without it the header shows the Safe's identicon. */
   typeIcon?: ReactNode
+  /** The configurations of a policy guard transaction. With it the drawer shows them in place of the type's section. */
+  policyConfigurations?: ReactNode
   primary?: ReactNode
   menu?: ReactNode
 }
@@ -176,7 +179,11 @@ export const QueueTxDrawerContent = ({
             sections={sections}
             reviewRequest={reviewRequest}
           />
-          <TypeSection {...model.typeSection} sections={sections} renderParty={renderParty} />
+          {slots.policyConfigurations ? (
+            <PolicyConfigurationsSection sections={sections}>{slots.policyConfigurations}</PolicyConfigurationsSection>
+          ) : (
+            <TypeSection {...model.typeSection} sections={sections} renderParty={renderParty} />
+          )}
           <TransactionDataSection
             technical={model.technical}
             sections={sections}

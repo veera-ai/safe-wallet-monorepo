@@ -12,12 +12,14 @@ import { selectPendingTxById } from '@/store/pendingTxsSlice'
 import { getSafeTxHashFromTxId } from '@/utils/transactions'
 import { HexEncodedData } from '@/components/transactions/HexEncodedData'
 import CopyButton from '@/components/common/CopyButton'
+import PolicyGuardRules from '../../../../public/components/PolicyGuardRules'
 import { useSpaceMembersByStatus } from '../../../../public/hooks/useSpaceMembers'
 import QueueTxDetails from '../../QueueTxDetails'
 import RowActionsMenu from '../../RowActionsMenu'
 import { getNonce, type SignerWallets } from '../../utils'
 import { useIsNonceExecutingElsewhere } from '../../PendingRowAction'
 import { getSimulationCheck, useDrawerSimulation, type DrawerSimulationState } from '../hooks/useDrawerSimulation'
+import { usePolicyGuardTransaction } from '../hooks/usePolicyGuardTransaction'
 import { useQueueTxDrawerModel } from '../hooks/useQueueTxDrawerModel'
 import type { QueueTxEntry } from '../types'
 import { getActionHint, getDrawerAction, type DrawerAction } from '../utils/actions'
@@ -83,6 +85,7 @@ const ScopedQueueTxDrawerContent = ({
   const { isAuthenticated } = useHypernativeOAuth()
   const simulation = useDrawerSimulation(details)
   const checks = getSecurityChecks({ showHypernative, isAuthenticated, assessment, simulation })
+  const policyGuardTransaction = usePolicyGuardTransaction(details)
 
   const action = getDrawerAction({
     tx,
@@ -124,6 +127,7 @@ const ScopedQueueTxDrawerContent = ({
       renderCopy={renderCopy}
       slots={{
         typeIcon: <QueueTxDetails.TypeIcon tx={tx} />,
+        policyConfigurations: policyGuardTransaction && <PolicyGuardRules transaction={policyGuardTransaction} />,
         security: {
           hypernative:
             showHypernative && safeTxHash ? (
