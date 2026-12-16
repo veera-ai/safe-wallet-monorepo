@@ -12,6 +12,7 @@ import {
 } from '@safe-global/views/components/common/Drawer/components/DrawerHeader'
 import type { QueueTxDrawerModel, QueueTxSecurity, SectionsState } from './types'
 import type { RenderParty } from './components/RowValue/RowValue'
+import NestedTxSection from './components/NestedTxSection/NestedTxSection'
 import NoteSection from './components/NoteSection/NoteSection'
 import QueueTxDrawerFooter from './components/QueueTxDrawerFooter/QueueTxDrawerFooter'
 import SecurityBanner from './components/SecurityBanner/SecurityBanner'
@@ -31,6 +32,8 @@ type QueueTxDrawerSlots = {
   typeIcon?: ReactNode
   /** The configurations of a policy guard transaction. With it the drawer shows them in place of the type's section. */
   policyConfigurations?: ReactNode
+  /** The decoded transaction a nested Safe approval or execution runs on the child Safe */
+  nested?: ReactNode
   primary?: ReactNode
   menu?: ReactNode
 }
@@ -184,6 +187,7 @@ export const QueueTxDrawerContent = ({
           ) : (
             <TypeSection {...model.typeSection} sections={sections} renderParty={renderParty} />
           )}
+          <NestedTxSection nested={slots.nested} sections={sections} />
           <TransactionDataSection
             technical={model.technical}
             sections={sections}

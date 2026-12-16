@@ -58,6 +58,7 @@ const sectionTitles = () =>
     'Swap order',
     'Contract call',
     'Policy configurations',
+    'Original transaction',
     'Transaction data',
   ].filter((title) => screen.queryByRole('button', { name: new RegExp(`^${title}`) }))
 
@@ -291,6 +292,25 @@ describe('QueueTxDrawerContent', () => {
 
     renderContent({ ...baseModel, typeSection: { ...batch, actions: { state: 'error' } } }, {}, expanded)
     expect(screen.getByText("The actions couldn't load.")).toBeInTheDocument()
+  })
+
+  it("shows a nested Safe transaction's original transaction open, after Security", () => {
+    renderContent(baseModel, {
+      slots: { security: storySlots.security, nested: <span>Send 0.0001 ETH</span> },
+    })
+
+    expect(sectionTitles()).toEqual(['Summary', 'Security', 'Original transaction', 'Transaction data'])
+    expect(screen.getByText('Send 0.0001 ETH')).toBeVisible()
+  })
+
+  it('closes the original transaction on "Collapse all"', () => {
+    renderContent(
+      baseModel,
+      { slots: { security: storySlots.security, nested: <span>Send 0.0001 ETH</span> } },
+      { mode: 'collapsed', version: 1 },
+    )
+
+    expect(screen.getByRole('button', { name: /^Original transaction/ })).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('shows the footer hint', () => {
