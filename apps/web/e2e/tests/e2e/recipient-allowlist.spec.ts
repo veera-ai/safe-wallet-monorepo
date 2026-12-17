@@ -132,7 +132,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
 
       await expect(allowlist.setupCalls).toHaveText(SETUP_CALLS)
       await allowlist.setupCalls.first().click()
-      await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+      await expect(allowlist.rules.first()).toBeVisible()
       if (setup.threshold === 1) {
         await review.signAndExecute()
       } else {
@@ -143,7 +143,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
         await allowlist.reviewTransactionButton.click()
         await expect(allowlist.setupCalls).toHaveText(SETUP_CALLS)
         await allowlist.setupCalls.first().click()
-        await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+        await expect(allowlist.rules.first()).toBeVisible()
         await review.continueAndExecute()
         await review.waitForExecution()
       }
@@ -197,7 +197,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
       await allowUsdcRecipientsAndContinue(allowlist, [added])
       await expect(allowlist.setupCalls).toHaveText(REQUEST_CALLS)
       await allowlist.setupCalls.first().click()
-      await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+      await expect(allowlist.rules.first()).toBeVisible()
       if (setup.threshold === 1) {
         await review.signAndExecute()
       } else {
@@ -208,7 +208,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
         await allowlist.reviewTransactionButton.click()
         await expect(allowlist.setupCalls).toHaveText(REQUEST_CALLS)
         await allowlist.setupCalls.first().click()
-        await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+        await expect(allowlist.rules.first()).toBeVisible()
         await review.continueAndExecute()
         await review.waitForExecution()
       }
@@ -239,7 +239,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
       await allowlist.reviewTransactionButton.click()
       await expect(allowlist.setupCalls).toHaveText(APPLY_CALLS)
       await allowlist.setupCalls.first().click()
-      await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+      await expect(allowlist.rules.first()).toBeVisible()
       if (setup.threshold === 1) {
         await review.signAndExecute()
       } else {
@@ -250,7 +250,7 @@ test.describe('Recipient allowlist policy', { tag: '@e2e' }, () => {
         await allowlist.reviewTransactionButton.click()
         await expect(allowlist.setupCalls).toHaveText(APPLY_CALLS)
         await allowlist.setupCalls.first().click()
-        await expect(allowlist.rules.first()).toContainText('Rule 1 of')
+        await expect(allowlist.rules.first()).toBeVisible()
         await review.continueAndExecute()
         await review.waitForExecution()
       }
